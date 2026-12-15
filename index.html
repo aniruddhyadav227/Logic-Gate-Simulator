@@ -1,0 +1,78 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Logic Gate & Truth Table Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Digital Logic Gate Simulator</h1>
+    <p>Interactive Gate Evaluator, Universal NOR/NAND & Half-Adder Truth Table</p>
+  </header>
+
+  <main class="container">
+    <!-- Gate Selector & Switches -->
+    <section class="card">
+      <h2>1. Interactive Gate Tester</h2>
+      <div class="gate-selector">
+        <label for="gate-select">Select Gate / Circuit:</label>
+        <select id="gate-select" onchange="updateSimulation()">
+          <option value="AND">AND Gate (A · B)</option>
+          <option value="OR">OR Gate (A + B)</option>
+          <option value="NOT">NOT Gate (A')</option>
+          <option value="NAND">NAND Gate (A · B)'</option>
+          <option value="NOR">NOR Gate (A + B)'</option>
+          <option value="XOR">XOR Gate (A ⊕ B)</option>
+          <option value="XNOR">XNOR Gate (A ⊙ B)</option>
+          <option value="HALF_ADDER">Half Adder (Sum & Carry)</option>
+        </select>
+      </div>
+
+      <div class="circuit-box">
+        <div class="inputs">
+          <div class="switch-group">
+            <span>Input A</span>
+            <button id="btn-a" class="toggle-btn off" onclick="toggleInput('A')">0</button>
+          </div>
+          <div class="switch-group" id="group-b">
+            <span>Input B</span>
+            <button id="btn-b" class="toggle-btn off" onclick="toggleInput('B')">0</button>
+          </div>
+        </div>
+
+        <div class="gate-display">
+          <div class="gate-chip" id="gate-label">AND</div>
+          <small id="boolean-expr">Y = A · B</small>
+        </div>
+
+        <div class="outputs">
+          <div class="led-group">
+            <span id="out1-label">Output Y</span>
+            <div id="led-1" class="led off">0</div>
+          </div>
+          <div class="led-group hidden" id="out2-group">
+            <span>Carry C</span>
+            <div id="led-2" class="led off">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Truth Table -->
+    <section class="card">
+      <h2>2. Live Truth Table</h2>
+      <p class="subtitle">Highlighted row matches your current input state</p>
+      <table id="truth-table">
+        <thead>
+          <tr id="table-head"></tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
